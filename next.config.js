@@ -1,10 +1,15 @@
 /** @type {import('next').NextConfig} */
-const withPWA = require('next-pwa');
-
+// next-pwa@5.6 was removed: it is unmaintained, webpack-only (Next 16
+// builds with Turbopack) and crashes on load with modern glob versions.
+// The web app manifest in public/manifest.json is still linked from
+// pages/_document.jsx; no service worker is generated/registered now.
 const config = {
   reactStrictMode: true,
   images: {
-    domains: ['cdn.sanity.io', 'yt3.googleusercontent.com'],
+    remotePatterns: [
+      { protocol: 'https', hostname: 'cdn.sanity.io' },
+      { protocol: 'https', hostname: 'yt3.googleusercontent.com' },
+    ],
   },
   i18n: {
     locales: ['ca', 'en', 'es', 'fr'],
@@ -13,9 +18,4 @@ const config = {
   },
 };
 
-module.exports = withPWA({
-  dest: 'public',
-  register: true,
-  skipWaiting: true,
-  disable: process.env.NODE_ENV === 'development',
-})(config);
+module.exports = config;

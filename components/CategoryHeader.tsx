@@ -1,9 +1,6 @@
-import serializers, {
-  SANITY_DATASET,
-  SANITY_PROJECT_ID,
-} from '../constants/portableTextSerializers';
+import serializers from '../constants/portableTextSerializers';
 import { CategoryHeaderProps } from '../typings';
-import PortableText from 'react-portable-text';
+import { PortableText } from '@portabletext/react';
 
 const CategoryHeader: React.FC<CategoryHeaderProps> = ({
   categoryTitle,
@@ -15,10 +12,8 @@ const CategoryHeader: React.FC<CategoryHeaderProps> = ({
     </h1>
     <div className="font-titleFont font-small text-[16px] text-center p-6 max-w-7xl mx-auto">
       <PortableText
-        dataset={SANITY_DATASET}
-        projectId={SANITY_PROJECT_ID}
-        content={categoryDescription}
-        serializers={serializers}
+        value={Array.isArray(categoryDescription) ? categoryDescription : []}
+        components={serializers}
       />
     </div>
   </>

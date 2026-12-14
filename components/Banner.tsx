@@ -64,9 +64,13 @@ const Banner: React.FC<BannerProps> = ({ images }) => {
       <Slider {...settings} className="flex flex-col">
         {images.map((image, index) => {
           const imageUrl = urlFor(image.image)
-            .width(BANNER_WIDTH)
+            ?.width(BANNER_WIDTH)
             .height(BANNER_HEIGHT)
             .url();
+
+          if (!imageUrl) {
+            return null;
+          }
 
           return (
             <div className="lg:h-[50vh]" key={image._id}>

@@ -22,9 +22,12 @@ const ActiveLink = ({
       : asPath.startsWith(props.href.toString());
 
   // Clone the child component and add the active class if the path is active
-  const child = React.cloneElement(children as ReactElement, {
-    className: isActive ? activeClassName : '',
-  });
+  const child = React.cloneElement(
+    children as ReactElement<{ className?: string }>,
+    {
+      className: isActive ? activeClassName : '',
+    }
+  );
 
   return <Link {...props}>{child}</Link>;
 };

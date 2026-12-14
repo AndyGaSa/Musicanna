@@ -1,5 +1,5 @@
 import { createClient } from 'next-sanity';
-import createImageUrlBuilder from '@sanity/image-url';
+import { createImageUrlBuilder } from '@sanity/image-url';
 
 const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
 const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET;
@@ -13,4 +13,11 @@ export const config = {
 };
 
 export const sanityClient = createClient(config);
-export const urlFor = (source) => createImageUrlBuilder(config).image(source);
+// @sanity/image-url v2 throws on a null/asset-less source (some posts have
+// no mainImage), so return null and let callers render conditionally.
+export const urlFor = (source) => {
+  if (!source || (!source.asset && !source._ref && !source._id)) {
+    return null;
+  }
+  return createImageUrlBuilder(config).image(source);
+};

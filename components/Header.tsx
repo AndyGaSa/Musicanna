@@ -25,11 +25,8 @@ const Header = ({ categories, contact }: headerProps) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [menuAnimation, setMenuAnimation] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
-  const [currentLocaleSvg, setLocaleSvg] = useState(catSvg);
-
-  const selectFlagImage = (lang: LocaleValues) => {
-    return LOCALE_SVG_MAP[lang] || catSvg; // fallback to catSvg if not found
-  };
+  const currentLocaleSvg =
+    LOCALE_SVG_MAP[router.locale as LocaleValues] || catSvg;
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
@@ -43,10 +40,6 @@ const Header = ({ categories, contact }: headerProps) => {
       locale: value,
     });
   };
-
-  useEffect(() => {
-    setLocaleSvg(selectFlagImage(router.locale as LocaleValues));
-  }, [router.locale]);
 
   useEffect(() => {
     const handleRouteChange = () => {

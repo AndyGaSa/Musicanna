@@ -7,11 +7,8 @@ import contactPhoto from '../public/images/quiSom.jpg';
 import { headerProps, Params } from '../typings';
 import { sanityClient } from '../sanity';
 import { GetStaticProps } from 'next';
-import PortableText from 'react-portable-text';
-import serializers, {
-  SANITY_DATASET,
-  SANITY_PROJECT_ID,
-} from '../constants/portableTextSerializers';
+import { PortableText } from '@portabletext/react';
+import serializers from '../constants/portableTextSerializers';
 
 interface Props {
   headerProps: headerProps;
@@ -37,10 +34,8 @@ const Contact: React.FC<Props> = ({
         <div className="max-w-7xl mx-auto p-6 flex flex-wrap">
           <div className="w-full md:w-1/2 mb-6 md:mb-0 text-justify">
             <PortableText
-              dataset={SANITY_DATASET}
-              projectId={SANITY_PROJECT_ID}
-              content={contact[0]?.body || {}}
-              serializers={serializers}
+              value={Array.isArray(contact[0]?.body) ? contact[0].body : []}
+              components={serializers}
             />
           </div>
           <div className="w-full h-fit md:w-1/2 xl:px-16 my-6">

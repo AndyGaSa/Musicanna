@@ -11,19 +11,19 @@ const Posts: React.FC<PostsProps> = ({ posts }) => (
       <Link key={post._id} href={`/post/${post.slug.current}`}>
         <div className="border-[1px] border-secondaryColor border-opacity-40 h-[450px] group">
           <div className="h-4/6 w-full overflow-hidden">
-            <Image
-              width={IMAGE_WIDTH_HEIGHT}
-              height={IMAGE_WIDTH_HEIGHT}
-              src={
-                urlFor(post.mainImage)
+            {post.mainImage?.asset && (
+              <Image
+                width={IMAGE_WIDTH_HEIGHT}
+                height={IMAGE_WIDTH_HEIGHT}
+                src={urlFor(post.mainImage)
                   ?.width(IMAGE_WIDTH_HEIGHT)
                   .height(IMAGE_WIDTH_HEIGHT)
-                  .url()!
-              }
-              alt={post.title}
-              priority={index <= 2}
-              className="w-full h-full object-cover brightness-75 group-hover:brightness-100 duration-300 group-hover:scale-110"
-            />
+                  .url()!}
+                alt={post.title}
+                priority={index <= 2}
+                className="w-full h-full object-cover brightness-75 group-hover:brightness-100 duration-300 group-hover:scale-110"
+              />
+            )}
           </div>
           <div className="h-2/6 w-full flex flex-col justify-center">
             <div className="flex justify-between items-center px-4 py-1 border-b-[1px] border-b-gray-500">

@@ -5,12 +5,9 @@ import { sanityClient, urlFor } from '../../sanity';
 import { Post, headerProps, Params } from '../../typings';
 import { GetStaticPaths, GetStaticProps } from 'next';
 import Image from 'next/image';
-import PortableText from 'react-portable-text';
+import { PortableText } from '@portabletext/react';
 import SEOHead from '../../components/SeoHead';
-import serializers, {
-  SANITY_DATASET,
-  SANITY_PROJECT_ID,
-} from '../../constants/portableTextSerializers';
+import serializers from '../../constants/portableTextSerializers';
 
 interface PostPageProps {
   post: Post;
@@ -28,19 +25,19 @@ const PostPage: React.FC<PostPageProps> = ({
       <SEOHead title={post.title} />
       <main className="font-bodyFont">
         <Header categories={categories} contact={contact} />
-        <Image
-          className="h-96 w-full object-cover"
-          src={
-            urlFor(post.mainImage)
+        {post.mainImage?.asset && (
+          <Image
+            className="h-96 w-full object-cover"
+            src={urlFor(post.mainImage)
               ?.width(IMAGE_WIDTH_HEIGHT)
               .height(IMAGE_WIDTH_HEIGHT)
-              .url()!
-          }
-          alt={post.title}
-          width={IMAGE_WIDTH_HEIGHT}
-          height={IMAGE_WIDTH_HEIGHT}
-          priority
-        />
+              .url()!}
+            alt={post.title}
+            width={IMAGE_WIDTH_HEIGHT}
+            height={IMAGE_WIDTH_HEIGHT}
+            priority
+          />
+        )}
         <section className="max-w-3xl mx-auto">
           <article className="w-full mx-auto p-5 bg-secondaryColor/10">
             <h1 className="font-titleFont font-medium text-[32px] text-primary border-b-[1px] border-b-cyan-800 mt-10 mb-3">
@@ -49,12 +46,7 @@ const PostPage: React.FC<PostPageProps> = ({
             <h2 className="font-bodyFont  text-[18px] text-gray-500 mb-2">
               {post.description}
             </h2>
-            <PortableText
-              dataset={SANITY_DATASET}
-              projectId={SANITY_PROJECT_ID}
-              content={post.body}
-              serializers={serializers}
-            />
+            <PortableText value={post.body} components={serializers} />
           </article>
         </section>
         <Footer />

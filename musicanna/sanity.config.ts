@@ -1,5 +1,5 @@
 import {defineConfig} from 'sanity'
-import {deskTool} from 'sanity/desk'
+import {structureTool} from 'sanity/structure'
 import {visionTool} from '@sanity/vision'
 import {schemaTypes} from './schemas'
 import {documentInternationalization} from '@sanity/document-internationalization'
@@ -10,7 +10,7 @@ export default defineConfig({
   projectId: 'u8imjmtp',
   dataset: 'production',
   plugins: [
-    deskTool(),
+    structureTool(),
     visionTool(),
     documentInternationalization({
       supportedLanguages: [
