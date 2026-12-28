@@ -4,9 +4,6 @@ import Header from '../components/Header';
 import { useRouter } from 'next/router';
 
 // Mocking useRouter here before mockUseRouter is defined
-jest.mock('next/router', () => ({
-  useRouter: jest.fn(),
-}));
 
 const mockUseRouter = useRouter;
 
@@ -16,7 +13,7 @@ const pushMock = jest.fn();
 describe('Header component', () => {
   beforeEach(() => {
     // Before each test, clear all instances and calls to constructor and all methods:
-    jest.clearAllMocks();
+    // mocks are per-preload; nothing to clear between tests
 
     // Then setup useRouter mock return value before each test run
     mockUseRouter.mockReturnValue({

@@ -3,9 +3,6 @@ import { useRouter } from 'next/router';
 import Home from '../pages/index';
 
 // Mock the useRouter hook
-jest.mock('next/router', () => ({
-  useRouter: jest.fn(),
-}));
 
 const mockRouterEvents = {
   on: jest.fn(),

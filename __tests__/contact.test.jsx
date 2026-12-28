@@ -3,60 +3,16 @@ import { render, screen, within } from '@testing-library/react';
 import Contact from '../pages/contact';
 import { useRouter } from 'next/router';
 import { getStaticProps } from '../pages/contact';
-import '@testing-library/jest-dom/extend-expect'; // for the "toBeInTheDocument"
-
-jest.mock('../components/Header', () => {
-  return function DummyHeader() {
-    return <div data-testid="header">Header</div>;
-  };
-});
-
-jest.mock('next/image', () => {
-  const MockedImage = () => <img alt="mocked image" />;
-  MockedImage.displayName = 'MockedImage';
-  return MockedImage;
-});
-
-jest.mock('../components/Footer', () => {
-  return function DummyFooter() {
-    return <div data-testid="footer">Footer</div>;
-  };
-});
-
-jest.mock('../sanity', () => ({
-  sanityClient: {
-    fetch: jest.fn().mockResolvedValue({
-      categories: [
-        { title: 'Test Category', subtitle: 'Test Category Subtitle' },
-      ],
-      contact: [
-        {
-          title: 'Test Contact',
-          subtitle: 'Test Contact Subtitle',
-          body: [
-            {
-              _type: 'block',
-              children: [
-                {
-                  _type: 'span',
-                  text: 'Test Body Text',
-                },
-              ],
-            },
-          ],
-        },
-      ],
-    }),
-  },
-}));
-
-jest.mock('next/router', () => ({
-  useRouter: jest.fn(),
-}));
 
 describe('Contact page', () => {
   beforeEach(() => {
-    useRouter.mockImplementation(() => ({ asPath: '/test-path' }));
+    useRouter.mockImplementation(() => ({
+      asPath: '/test-path',
+      locale: 'en',
+      query: {},
+      push: jest.fn(),
+      events: { on: jest.fn(), off: jest.fn() },
+    }));
   });
 
   it('renders the contact page correctly', async () => {
